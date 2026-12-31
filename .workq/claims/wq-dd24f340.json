@@ -1,0 +1,19 @@
+{
+  "task": "wq-dd24f340",
+  "state": "claimed",
+  "heading": [
+    "Calculator cleanup"
+  ],
+  "text": "Make Reset leave the page consistent. Needs: dedupe `resetToDefaults` should set the solve-for select back to N through `updateSolveForVariable`, so the N input and the other variables' locks and sliders match `currentSolveFor`. It should also reset `calculationHistory.traces` to the same shape the page starts with, not `[[]]`. A reviewer should solve for f_p, press Reset, and check that N is the solved-for field again, its slider is disabled, and f_p's slider is enabled.",
+  "base": "84fc89444546bb57f6dfe50d0349ee1c16da0188",
+  "worker": "lead-4",
+  "attempt": "at-3c60b510",
+  "branch": "workq/wq-dd24f340/at-3c60b510",
+  "expires_at": "2026-12-31T12:31:07Z",
+  "deadline": "2026-12-31T15:31:07Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.2.0+3f8ef90",
+  "version_attempt": "at-3c60b510"
+}
