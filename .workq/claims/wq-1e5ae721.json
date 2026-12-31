@@ -1,6 +1,6 @@
 {
   "task": "wq-1e5ae721",
-  "state": "claimed",
+  "state": "submitted",
   "heading": [
     "Calculator inputs"
   ],
@@ -11,7 +11,7 @@
   "branch": "workq/wq-1e5ae721/at-8425323e",
   "expires_at": "2026-12-31T12:23:17Z",
   "deadline": "2026-12-31T15:23:17Z",
-  "pr": null,
+  "pr": 5,
   "reason": null,
   "target": "main",
   "worker_version": "0.2.0+3f8ef90",
