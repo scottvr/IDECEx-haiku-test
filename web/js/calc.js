@@ -137,60 +137,6 @@ document.addEventListener("DOMContentLoaded", function () {
         calculationHistory.traces[calculationHistory.currentTraceIndex].calculations.push(calculationResult);
     }
     
-    function calculate() {
-        const values = {};
-        let isValid = true;
-    
-        variables.forEach(variable => {
-            if (variable !== currentSolveFor && !inputs[variable].readOnly) {
-                const value = parseFloat(inputs[variable].value) || 0;
-                if (validateInput(variable, value)) {
-                    values[variable] = value;
-                } else {
-                    isValid = false;
-                    showError(rangeMessage(variable));
-                }
-            }
-        });
-    
-        if (isValid) {
-            const result = solveEquation(currentSolveFor, values);
-            inputs[currentSolveFor].value = result.toFixed(4);
-            syncSliders();
-            
-            // Capture the calculation result
-            const calculationResult = { 
-                timestamp: Date.now(),
-                ...values, 
-                [currentSolveFor]: result 
-            };
-            addCalculationToCurrentTrace(calculationResult);
-            
-            // Update visualizations
-            updateVisualizations();
-        }
-    }
-    
-    function randomizeUnlocked() {
-        variables.forEach(variable => {
-            if (variable !== currentSolveFor && !locks[variable].checked) {
-                inputs[variable].value = getRandomValue(variable);
-            }
-        });
-        calculate();
-    }
-    
-    function startNewTrace() {
-        const newTraceId = calculationHistory.traces.length + 1;
-        calculationHistory.traces.push({
-            id: newTraceId,
-            name: `Trace ${newTraceId}`,
-            calculations: []
-        });
-        calculationHistory.currentTraceIndex = calculationHistory.traces.length - 1;
-        updateTraceSelector();
-    }
-    
     function updateTraceSelector() {
         const traceSelect = document.getElementById('trace-select');
         if (!traceSelect) return; // the trace UI is not in index.html yet
