@@ -17,4 +17,4 @@ This is a static web page: plain HTML, CSS and JavaScript under `web/`. There is
 
 ## Background
 
-`README.md` has the project's goals and the Drake Equation variables. The variable ranges are in `validateInput` in `web/js/calc.js`.
+`README.md` has the project's goals and the Drake Equation variables. The variable ranges are in `VARIABLE_RANGES` in `web/js/calc.js`, which `validateInput` and the rejection message both read.
