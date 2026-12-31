@@ -1,0 +1,19 @@
+{
+  "task": "wq-dc5cbc92",
+  "state": "claimed",
+  "heading": [
+    "Calculator cleanup"
+  ],
+  "text": "(dedupe) Remove the duplicate definitions in `web/js/calc.js`. `calculate`, `randomizeUnlocked` and `startNewTrace` are each defined twice in the same handler. Keep the copy that runs today, which is the later one, and delete the other. A reviewer should check that the file has one definition of each, and that entering R_star = 3 still gives N = 0.3000 and Randomize still changes unlocked values.",
+  "base": "b6c1719e7e3c4b3224aaaf3ddf3ef39fb99757d3",
+  "worker": "lead-3",
+  "attempt": "at-bb7c819a",
+  "branch": "workq/wq-dc5cbc92/at-bb7c819a",
+  "expires_at": "2026-12-31T12:27:19Z",
+  "deadline": "2026-12-31T15:27:19Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.2.0+3f8ef90",
+  "version_attempt": "at-bb7c819a"
+}
