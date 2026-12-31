@@ -34,24 +34,28 @@
         <div id="R_star_div" class="variable-group">
             <label for="R_star_input" title="Average rate of star formation in our galaxy">R*</label>
             <input type="number" id="R_star_input" value="1" step="0.1">
+            <input type="range" id="R_star_slider" min="0" max="10" step="0.1" title="Drag to change R_star">
             <input type="checkbox" id="R_star_lock" title="Lock this value">
         </div>
         <span class="operator">×</span>
         <div id="f_p_div" class="variable-group">
             <label for="f_p_input" title="Fraction of stars that have planets">f<sub>p</sub></label>
             <input type="number" id="f_p_input" value="0.2" step="0.01">
+            <input type="range" id="f_p_slider" min="0" max="1" step="0.01" title="Drag to change f_p">
             <input type="checkbox" id="f_p_lock" title="Lock this value">
         </div>
         <span class="operator">×</span>
         <div id="n_e_div" class="variable-group">
             <label for="n_e_input" title="Average number of planets that could potentially support life per star with planets">n<sub>e</sub></label>
             <input type="number" id="n_e_input" value="1" step="0.1">
+            <input type="range" id="n_e_slider" min="0" max="10" step="0.1" title="Drag to change n_e">
             <input type="checkbox" id="n_e_lock" title="Lock this value">
         </div>
         <span class="operator">×</span>
         <div id="f_l_div" class="variable-group">
             <label for="f_l_input" title="Fraction of planets that could support life where life actually appears">f<sub>l</sub></label>
             <input type="number" id="f_l_input" value="0.1" step="0.01">
+            <input type="range" id="f_l_slider" min="0" max="1" step="0.01" title="Drag to change f_l">
             <input type="checkbox" id="f_l_lock" title="Lock this value">
         </div>
     </div>
@@ -59,24 +63,28 @@
         <div id="f_i_div" class="variable-group">
             <label for="f_i_input" title="Fraction of planets with life where intelligent life evolves">f<sub>i</sub></label>
             <input type="number" id="f_i_input" value="0.01" step="0.001">
+            <input type="range" id="f_i_slider" min="0" max="1" step="0.001" title="Drag to change f_i">
             <input type="checkbox" id="f_i_lock" title="Lock this value">
         </div>
         <span class="operator">×</span>
         <div id="f_c_div" class="variable-group">
             <label for="f_c_input" title="Fraction of civilizations that develop a technology that releases detectable signs of their existence into space">f<sub>c</sub></label>
             <input type="number" id="f_c_input" value="0.1" step="0.01">
+            <input type="range" id="f_c_slider" min="0" max="1" step="0.01" title="Drag to change f_c">
             <input type="checkbox" id="f_c_lock" title="Lock this value">
         </div>
         <span class="operator">×</span>
         <div id="L_div" class="variable-group">
             <label for="L_input" title="Length of time such civilizations release detectable signals into space">L</label>
             <input type="number" id="L_input" value="1000" step="100">
+            <input type="range" id="L_slider" min="0" max="10000" step="100" title="Drag to change L">
             <input type="checkbox" id="L_lock" title="Lock this value">
         </div>
         <span class="operator">=</span>
         <div id="N_div" class="variable-group">
             <label for="N_input" title="Number of civilizations in our galaxy with which communication might be possible">N</label>
             <input type="number" id="N_input" readonly>
+            <input type="range" id="N_slider" min="0" max="1000000" step="100" title="Drag to change N">
             <input type="checkbox" id="N_lock" title="Lock this value" style="display: none;">
         </div>
     </div>
@@ -103,6 +111,7 @@
           <div id="galaxyDensityHeatmap"></div>
         </div>
     </div>
+    <script src="js/visualizations.js"></script>
     <script src="js/calc.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>

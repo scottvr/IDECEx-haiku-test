@@ -1,6 +1,7 @@
 
-function createComparativeBarChart(data) {
+function createOrUpdateComparativeBarChart(data) {
     const ctx = document.getElementById('comparativeBarChart').getContext('2d');
+    Chart.getChart(ctx.canvas)?.destroy(); // one chart per canvas
     new Chart(ctx, {
         type: 'bar',
         data: {
@@ -22,7 +23,7 @@ function createComparativeBarChart(data) {
     });
 }
 
-function createVariableRelationshipGraph(data) {
+function createOrUpdateVariableRelationshipGraph(data) {
     Plotly.newPlot('variableRelationshipGraph', [{
         x: data.xValues,
         y: data.yValues,
@@ -35,8 +36,9 @@ function createVariableRelationshipGraph(data) {
     });
 }
 
-function createProbabilityDistributionCurve(data) {
+function createOrUpdateProbabilityDistributionCurve(data) {
     const ctx = document.getElementById('probabilityDistributionCurve').getContext('2d');
+    Chart.getChart(ctx.canvas)?.destroy(); // one chart per canvas
     new Chart(ctx, {
         type: 'line',
         data: {
@@ -58,7 +60,7 @@ function createProbabilityDistributionCurve(data) {
     });
 }
 
-function createGalaxyDensityHeatmap(data) {
+function createOrUpdateGalaxyDensityHeatmap(data) {
     Plotly.newPlot('galaxyDensityHeatmap', [{
         z: data.densityValues,
         type: 'heatmap',
@@ -98,3 +100,10 @@ function createSolarSystemMap(data) {
     });
 }
 
+
+function clearAllCharts() {
+    ['comparativeBarChart', 'probabilityDistributionCurve'].forEach(id => {
+        const chart = Chart.getChart(id);
+        if (chart) chart.destroy();
+    });
+}

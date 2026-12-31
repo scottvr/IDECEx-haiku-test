@@ -1,12 +1,3 @@
-import { 
-    createOrUpdateComparativeBarChart, 
-    createOrUpdateVariableRelationshipGraph,
-    createOrUpdateProbabilityDistributionCurve,
-    createOrUpdateGalaxyDensityHeatmap,
-    clearAllCharts
-} from './visualizations.js';
-
-
 document.addEventListener("DOMContentLoaded", function () {
     const variables = ["R_star", "f_p", "n_e", "f_l", "f_i", "f_c", "L", "N"];
     const inputs = {};
@@ -14,31 +5,44 @@ document.addEventListener("DOMContentLoaded", function () {
     const divs = {};
     let currentSolveFor = "N"; // Initial solve-for variable
     const debouncedCalculate = debounce(calculate, 300);
-    
+    const sliders = {};
+
     variables.forEach(variable => {
         inputs[variable] = document.getElementById(`${variable}_input`);
         locks[variable] = document.getElementById(`${variable}_lock`);
         divs[variable] = document.getElementById(`${variable}_div`);
+        sliders[variable] = document.getElementById(`${variable}_slider`);
         // inputs[variable].addEventListener("input", debouncedCalculate);
         inputs[variable].addEventListener("input", calculate);
+        inputs[variable].addEventListener("input", () => syncSliders());
+        sliders[variable].addEventListener("input", () => {
+            inputs[variable].value = sliders[variable].value;
+            inputs[variable].dispatchEvent(new Event("input"));
+        });
         if (locks[variable]) {
             // locks[variable].addEventListener("change", debouncedCalculate);
             locks[variable].addEventListener("change", updateLockToolTip);
         }
     });
 
+    function syncSliders() {
+        variables.forEach(variable => {
+            sliders[variable].value = inputs[variable].value;
+        });
+    }
+
     const solveForSelect = document.getElementById("solve-for-select");
     solveForSelect.value = currentSolveFor; // Set initial value
     solveForSelect.addEventListener("change", updateSolveForVariable);
 
     document.getElementById('reset-button').addEventListener('click', resetToDefaults);
-    document.getElementById('randomize-button').addEventListener('click', randomizeUnlocked);
+    document.getElementById('randomize-button')?.addEventListener('click', randomizeUnlocked);
 
-     document.getElementById('new-trace-button').addEventListener('click', startNewTrace);
-     document.getElementById('clear-trace-button').addEventListener('click', clearCurrentTrace);
+     document.getElementById('new-trace-button')?.addEventListener('click', startNewTrace);
+     document.getElementById('clear-trace-button')?.addEventListener('click', clearCurrentTrace);
 
     const traceSelect = document.getElementById('trace-select');
-    traceSelect.addEventListener('change', (e) => switchTrace(parseInt(e.target.value)));
+    traceSelect?.addEventListener('change', (e) => switchTrace(parseInt(e.target.value)));
 
 
     function updateLockToolTip() {
@@ -56,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Update UI for previous solve-for variable
         divs[previousSolveFor].className = 'variable-group';
         inputs[previousSolveFor].readOnly = false;
+        sliders[previousSolveFor].disabled = false;
         if (locks[previousSolveFor]) {
             locks[previousSolveFor].style.display = "inline";
         }
@@ -63,6 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Update UI for new solve-for variable
         divs[currentSolveFor].className = 'variable-group result input';
         inputs[currentSolveFor].readOnly = true;
+        sliders[currentSolveFor].disabled = true;
         if (locks[currentSolveFor]) {
             locks[currentSolveFor].style.display = "none";
             locks[currentSolveFor].checked = false;
@@ -148,6 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (isValid) {
             const result = solveEquation(currentSolveFor, values);
             inputs[currentSolveFor].value = result.toFixed(4);
+            syncSliders();
             
             // Capture the calculation result
             const calculationResult = { 
@@ -184,6 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
     function updateTraceSelector() {
         const traceSelect = document.getElementById('trace-select');
+        if (!traceSelect) return; // the trace UI is not in index.html yet
         traceSelect.innerHTML = '';
         calculationHistory.traces.forEach((trace, index) => {
             const option = document.createElement('option');
@@ -223,6 +231,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (isValid) {
             const result = solveEquation(currentSolveFor, values);
             inputs[currentSolveFor].value = result.toFixed(4);
+            syncSliders();
             
             // Capture the calculation result
             const calculationResult = { 
