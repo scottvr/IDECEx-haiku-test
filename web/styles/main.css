@@ -121,6 +121,11 @@ button:hover {
     border-radius: 3px;
 }
 
+.variable-group input[type="range"] {
+    width: 90px;
+    margin: 0 5px;
+}
+
 .variable-group input[type="checkbox"] {
     margin-left: 5px;
     transition: opacity 0.3s ease;

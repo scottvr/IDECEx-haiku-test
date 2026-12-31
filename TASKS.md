@@ -16,7 +16,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 ## Calculator inputs
 
-- [ ] (slider) Add a slider beside each variable's number input. Moving a slider updates its number input, typing in the input moves the slider, and both trigger the same recalculation. A reviewer should see all eight variables with a slider, and check that dragging the f_p slider to its end changes the f_p field and the result of N.
+- [x] (slider) Add a slider beside each variable's number input. Moving a slider updates its number input, typing in the input moves the slider, and both trigger the same recalculation. A reviewer should see all eight variables with a slider, and check that dragging the f_p slider to its end changes the f_p field and the result of N. <!-- workq:wq-978a417a -->
 
 - [ ] Name the allowed range when a value is rejected.
   Needs: slider
