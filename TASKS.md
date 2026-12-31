@@ -13,3 +13,12 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 - [ ] Preserve empty fields at the end of a record. A fixture with two of them reads and writes back unchanged.
 ```
+
+## Calculator inputs
+
+- [ ] (slider) Add a slider beside each variable's number input. Moving a slider updates its number input, typing in the input moves the slider, and both trigger the same recalculation. A reviewer should see all eight variables with a slider, and check that dragging the f_p slider to its end changes the f_p field and the result of N.
+
+- [ ] Name the allowed range when a value is rejected.
+  Needs: slider
+
+  When an input is outside its range, the message names the variable and its range, such as "f_p must be between 0 and 1." The message comes from the ranges in `validateInput`, not a copy. A reviewer should type 1.5 into f_p and see that message, and check that N does not change.
