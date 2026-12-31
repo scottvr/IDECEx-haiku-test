@@ -1,0 +1,19 @@
+{
+  "task": "wq-1e5ae721",
+  "state": "claimed",
+  "heading": [
+    "Calculator inputs"
+  ],
+  "text": "Name the allowed range when a value is rejected. Needs: slider When an input is outside its range, the message names the variable and its range, such as \"f_p must be between 0 and 1.\" The message comes from the ranges in `validateInput`, not a copy. A reviewer should type 1.5 into f_p and see that message, and check that N does not change.",
+  "base": "5efd0b902c4b2cda5681094ca6aa4a8c64a80449",
+  "worker": "lead-2",
+  "attempt": "at-8425323e",
+  "branch": "workq/wq-1e5ae721/at-8425323e",
+  "expires_at": "2026-12-31T12:23:17Z",
+  "deadline": "2026-12-31T15:23:17Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.2.0+3f8ef90",
+  "version_attempt": "at-8425323e"
+}
