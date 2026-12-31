@@ -1,0 +1,19 @@
+{
+  "task": "wq-978a417a",
+  "state": "claimed",
+  "heading": [
+    "Calculator inputs"
+  ],
+  "text": "(slider) Add a slider beside each variable's number input. Moving a slider updates its number input, typing in the input moves the slider, and both trigger the same recalculation. A reviewer should see all eight variables with a slider, and check that dragging the f_p slider to its end changes the f_p field and the result of N.",
+  "base": "b452d991446df8bf8b7d68fba472ff4e0c754a41",
+  "worker": "lead-1",
+  "attempt": "at-984f7d69",
+  "branch": "workq/wq-978a417a/at-984f7d69",
+  "expires_at": "2026-12-31T12:16:54Z",
+  "deadline": "2026-12-31T15:16:54Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.2.0+3f8ef90",
+  "version_attempt": "at-984f7d69"
+}
