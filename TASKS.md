@@ -22,3 +22,10 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
   Needs: slider
 
   When an input is outside its range, the message names the variable and its range, such as "f_p must be between 0 and 1." The message comes from the ranges in `validateInput`, not a copy. A reviewer should type 1.5 into f_p and see that message, and check that N does not change. <!-- workq:wq-1e5ae721 -->
+
+## Calculator cleanup
+
+- [ ] (dedupe) Remove the duplicate definitions in `web/js/calc.js`. `calculate`, `randomizeUnlocked` and `startNewTrace` are each defined twice in the same handler. Keep the copy that runs today, which is the later one, and delete the other. A reviewer should check that the file has one definition of each, and that entering R_star = 3 still gives N = 0.3000 and Randomize still changes unlocked values.
+
+- [ ] Make Reset leave the page consistent. Needs: dedupe
+  `resetToDefaults` should set the solve-for select back to N through `updateSolveForVariable`, so the N input and the other variables' locks and sliders match `currentSolveFor`. It should also reset `calculationHistory.traces` to the same shape the page starts with, not `[[]]`. A reviewer should solve for f_p, press Reset, and check that N is the solved-for field again, its slider is disabled, and f_p's slider is enabled.
