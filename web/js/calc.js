@@ -219,12 +219,19 @@ document.addEventListener("DOMContentLoaded", function () {
             locks[v].checked = false;
         });
         solveForSelect.value = "N";
-        calculate();
         calculationHistory = {
-            traces: [[]],
+            traces: [
+                {
+                    id: 1,
+                    name: "Trace 1",
+                    calculations: []
+                }
+            ],
             currentTraceIndex: 0
         };
-        updateVisualizations();
+        // Sets the locks, readOnly and sliders for N, then calculates and draws.
+        // It runs after the history reset, so the new trace has a result to draw.
+        updateSolveForVariable();
     }
 
     function showMessage(message, isError = false) {
