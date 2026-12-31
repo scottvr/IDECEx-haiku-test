@@ -1,3 +1,15 @@
+// The allowed range of each variable. validateInput and the rejection message both read it.
+const VARIABLE_RANGES = {
+    R_star: [0, Infinity],
+    f_p: [0, 1],
+    n_e: [0, Infinity],
+    f_l: [0, 1],
+    f_i: [0, 1],
+    f_c: [0, 1],
+    L: [0, Infinity],
+    N: [0, Infinity]
+};
+
 document.addEventListener("DOMContentLoaded", function () {
     const variables = ["R_star", "f_p", "n_e", "f_l", "f_i", "f_c", "L", "N"];
     const inputs = {};
@@ -78,17 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function validateInput(variable, value) {
-        const ranges = {
-            R_star: [0, Infinity],
-            f_p: [0, 1],
-            n_e: [0, Infinity],
-            f_l: [0, 1],
-            f_i: [0, 1],
-            f_c: [0, 1],
-            L: [0, Infinity],
-            N: [0, Infinity]
-        };
-        const [min, max] = ranges[variable];
+        const [min, max] = VARIABLE_RANGES[variable];
         return value >= min && value <= max;
     }
 
@@ -146,7 +148,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     values[variable] = value;
                 } else {
                     isValid = false;
-                    showError(`Invalid input for ${variable}. Please enter a valid value.`);
+                    showError(rangeMessage(variable));
                 }
             }
         });
@@ -223,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     values[variable] = value;
                 } else {
                     isValid = false;
-                    showError(`Invalid input for ${variable}. Please enter a valid value.`);
+                    showError(rangeMessage(variable));
                 }
             }
         });
@@ -332,6 +334,14 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
+function rangeMessage(variable) {
+    const [min, max] = VARIABLE_RANGES[variable];
+    if (max === Infinity) {
+        return `${variable} must be ${min} or more.`;
+    }
+    return `${variable} must be between ${min} and ${max}.`;
+}
 
 function showError(message) {
     const errorElement = document.getElementById('error-message');
