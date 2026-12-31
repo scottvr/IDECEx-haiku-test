@@ -1,6 +1,6 @@
 {
   "task": "wq-dd24f340",
-  "state": "claimed",
+  "state": "submitted",
   "heading": [
     "Calculator cleanup"
   ],
@@ -11,7 +11,7 @@
   "branch": "workq/wq-dd24f340/at-3c60b510",
   "expires_at": "2026-12-31T12:31:07Z",
   "deadline": "2026-12-31T15:31:07Z",
-  "pr": null,
+  "pr": 9,
   "reason": null,
   "target": "main",
   "worker_version": "0.2.0+3f8ef90",
