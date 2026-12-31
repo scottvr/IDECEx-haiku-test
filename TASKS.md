@@ -25,7 +25,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 ## Calculator cleanup
 
-- [ ] (dedupe) Remove the duplicate definitions in `web/js/calc.js`. `calculate`, `randomizeUnlocked` and `startNewTrace` are each defined twice in the same handler. Keep the copy that runs today, which is the later one, and delete the other. A reviewer should check that the file has one definition of each, and that entering R_star = 3 still gives N = 0.3000 and Randomize still changes unlocked values.
+- [x] (dedupe) Remove the duplicate definitions in `web/js/calc.js`. `calculate`, `randomizeUnlocked` and `startNewTrace` are each defined twice in the same handler. Keep the copy that runs today, which is the later one, and delete the other. A reviewer should check that the file has one definition of each, and that entering R_star = 3 still gives N = 0.3000 and Randomize still changes unlocked values. <!-- workq:wq-dc5cbc92 -->
 
 - [ ] Make Reset leave the page consistent.
   Needs: dedupe
